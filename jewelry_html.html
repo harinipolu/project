@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShineBright - Luxury Jewelry Collection</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">✨ ShineBright</div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#collections">Collections</a></li>
+                        <li><a href="#virtual-tryon">Try-On</a></li>
+                        <li><a href="#videos">Craftsmanship</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-menu" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Luxury Jewelry Collection</h1>
+                <p>Discover exquisite handcrafted pieces that make every moment shine</p>
+                <div class="hero-buttons">
+                    <a href="#collections" class="cta-button">Explore Collections</a>
+                    <a href="#virtual-tryon" class="cta-button cta-secondary">Try Virtual AR</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <div class="scroll-arrow">↓</div>
+        </div>
+    </section>
+
+    <section class="collections" id="collections">
+        <div class="container">
+            <h2 class="section-title">Featured Collections</h2>
+            
+            <div class="filters">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="metal-filter">Metal Type</label>
+                        <select id="metal-filter" onchange="filterProducts()">
+                            <option value="all">All Metals</option>
+                            <option value="gold">Gold</option>
+                            <option value="silver">Silver</option>
+                            <option value="gemstone">Gemstone</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="weight-filter">Weight</label>
+                        <select id="weight-filter" onchange="filterProducts()">
+                            <option value="all">All Weights</option>
+                            <option value="light">Light (0-5g)</option>
+                            <option value="medium">Medium (5-15g)</option>
+                            <option value="heavy">Heavy (15g+)</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="price-filter">Price Range</label>
+                        <select id="price-filter" onchange="filterProducts()">
+                            <option value="all">All Prices</option>
+                            <option value="budget">Under ₹20,000</option>
+                            <option value="mid">₹20,000 - ₹100,000</option>
+                            <option value="luxury">₹100,000+</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collection-grid" id="collection-grid">
+                <div class="collection-item" data-metal="gold" data-weight="medium" data-price="luxury">
+                    <div class="collection-image gold" onclick="openGallery('gold')">
+                        <div class="collection-overlay">
+                            <h3>Gold Elegance</h3>
+                            <p>18K Gold Collection</p>
+                        </div>
+                    </div>
+                    <div class="collection-content">
+                        <h3>Gold Elegance</h3>
+                        <p>Timeless 18K gold jewelry featuring classic designs and modern sophistication. Each piece is carefully crafted to perfection.</p>
+                        <div class="collection-actions">
+                            <button class="view-collection" onclick="openGallery('gold')">View Collection</button>
+                            <button class="try-on-btn" onclick="startTryOnWithCollection('gold')">Try On AR</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="collection-item" data-metal="silver" data-weight="light" data-price="mid">
+                    <div class="collection-image silver" onclick="openGallery('silver')">
+                        <div class="collection-overlay">
+                            <h3>Silver Serenity</h3>
+                            <p>Sterling Silver Collection</p>
+                        </div>
+                    </div>
+                    <div class="collection-content">
+                        <h3>Silver Serenity</h3>
+                        <p>Contemporary sterling silver pieces that blend elegance with everyday wearability. Perfect for any occasion.</p>
+                        <div class="collection-actions">
+                            <button class="view-collection" onclick="openGallery('silver')">View Collection</button>
+                            <button class="try-on-btn" onclick="startTryOnWithCollection('silver')">Try On AR</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="collection-item" data-metal="gemstone" data-weight="heavy" data-price="luxury">
+                    <div class="collection-image gemstone" onclick="openGallery('gemstone')">
+                        <div class="collection-overlay">
+                            <h3>Gemstone Glory</h3>
+                            <p>Precious Stones Collection</p>
+                        </div>
+                    </div>
+                    <div class="collection-content">
+                        <h3>Gemstone Glory</h3>
+                        <p>Exquisite gemstone jewelry featuring rare diamonds, emeralds, rubies, and sapphires in stunning settings.</p>
+                        <div class="collection-actions">
+                            <button class="view-collection" onclick="openGallery('gemstone')">View Collection</button>
+                            <button class="try-on-btn" onclick="startTryOnWithCollection('gemstone')">Try On AR</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Modal -->
+    <div id="galleryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Collection</h2>
+                <span class="close" onclick="closeGallery()">&times;</span>
+            </div>
+            <div id="galleryGrid" class="gallery-grid">
+                <!-- Gallery items will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Virtual Try-On Modal -->
+    <div id="tryonModal" class="modal">
+        <div class="modal-content tryon-modal">
+            <div class="modal-header">
+                <h2>Virtual Try-On Experience</h2>
+                <span class="close" onclick="closeTryOn()">&times;</span>
+            </div>
+            <div class="tryon-interface">
+                <div class="tryon-camera">
+                    <div class="camera-feed">
+                        <div class="face-overlay">
+                            <div class="face-outline"></div>
+                            <div class="jewelry-overlay" id="jewelryOverlay"></div>
+                        </div>
+                        <div class="camera-placeholder">
+                            <div class="avatar-face">👤</div>
+                            <div class="camera-status">Virtual Camera Active</div>
+                        </div>
+                    </div>
+                    <div class="tryon-controls">
+                        <button class="control-btn" onclick="toggleCamera()" id="cameraBtn">
+                            📷 Switch Camera
+                        </button>
+                        <button class="control-btn" onclick="capturePhoto()">
+                            📸 Capture
+                        </button>
+                        <button class="control-btn" onclick="resetTryOn()">
+                            🔄 Reset
+                        </button>
+                    </div>
+                </div>
+                <div class="tryon-sidebar">
+                    <h3>Select Jewelry</h3>
+                    <div class="jewelry-selector" id="jewelrySelector">
+                        <!-- Jewelry items will be populated here -->
+                    </div>
+                    <div class="tryon-info" id="tryonInfo">
+                        <p>Select a jewelry item to try it on virtually!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="video-section" id="videos">
+        <div class="container">
+            <h2 class="section-title">Master Craftsmanship</h2>
+            <div class="video-grid">
+                <div class="video-item">
+                    <div class="video-thumbnail" onclick="playVideo('aA9byVZSfxI')">
+                        <img src="https://img.youtube.com/vi/aA9byVZSfxI/maxresdefault.jpg" alt="Gold Ring Craftsmanship">
+                        <div class="play-button">▶</div>
+                    </div>
+                    <h3>Gold Ring Craftsmanship</h3>
+                    <p>Watch our master jewelers create stunning gold rings with precision and artistry</p>
+                </div>
+                <div class="video-item">
+                    <div class="video-thumbnail" onclick="playVideo('kYOP52BUZTI')">
+                        <img src="https://img.youtube.com/vi/kYOP52BUZTI/maxresdefault.jpg" alt="Diamond Setting Process">
+                        <div class="play-button">▶</div>
+                    </div>
+                    <h3>Diamond Setting Process</h3>
+                    <p>See how we carefully set each precious diamond with expert techniques</p>
+                </div>
+                <div class="video-item">
+                    <div class="video-thumbnail" onclick="playVideo('8EPFqerB6qU')">
+                        <img src="https://img.youtube.com/vi/8EPFqerB6qU/maxresdefault.jpg" alt="Silver Collection Tour">
+                        <div class="play-button">▶</div>
+                    </div>
+                    <h3>Silver Collection Tour</h3>
+                    <p>Explore our complete silver jewelry collection and design process</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content video-modal-content">
+            <div class="modal-header">
+                <h2 id="videoTitle">Video</h2>
+                <span class="close" onclick="closeVideo()">&times;</span>
+            </div>
+            <div class="video-container">
+                <iframe id="videoFrame" width="100%" height="500" src="" 
+                        title="Video Player" allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <section class="virtual-tryon" id="virtual-tryon">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Virtual Try-On Experience</h2>
+            <div class="tryon-simulator">
+                <div class="tryon-features">
+                    <div class="feature">
+                        <div class="feature-icon">🔍</div>
+                        <h3>AI-Powered Recognition</h3>
+                        <p>Advanced face tracking for perfect jewelry placement</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">✨</div>
+                        <h3>Realistic Rendering</h3>
+                        <p>See how jewelry looks with accurate lighting and shadows</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">📱</div>
+                        <h3>Mobile Compatible</h3>
+                        <p>Try on jewelry anywhere using your smartphone camera</p>
+                    </div>
+                </div>
+                <button class="simulate-btn" onclick="startTryOn()">Start Virtual Try-On</button>
+                <div id="tryon-status" style="margin-top: 1rem; font-style: italic;"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Customer Stories</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"The quality of ShineBright jewelry is absolutely exceptional. My engagement ring is stunning and gets compliments everywhere I go!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👩‍💼</div>
+                        <div>
+                            <strong>Hanu Reddy M.</strong>
+                            <p>Verified Customer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"I've purchased several pieces from ShineBright. The craftsmanship is outstanding and the customer service is top-notch."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👩‍🎨</div>
+                        <div>
+                            <strong>Asha Naidu R.</strong>
+                            <p>Verified Customer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"The virtual try-on feature helped me choose the perfect necklace. It arrived exactly as expected - beautiful and well-packaged."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👩‍💻</div>
+                        <div>
+                            <strong>Shudhi Ayodhya K.</strong>
+                            <p>Verified Customer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="payment-section">
+        <div class="container">
+            <h2 style="margin-bottom: 1rem;">Secure Payment Options</h2>
+            <p>Your transactions are protected with industry-leading security</p>
+            <div class="payment-icons">
+                <div class="payment-icon">💳 Visa</div>
+                <div class="payment-icon">💳 MasterCard</div>
+                <div class="payment-icon">🅿️ PayPal</div>
+                <div class="payment-icon">📱 PhonePe</div>
+                <div class="payment-icon">📲 GPay</div>
+                <div class="payment-icon">💰 Paytm</div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <div class="contact-info">
+                        <p>📧 info@shinebright.com</p>
+                        <p>📞 +91 9701023462</p>
+                        <p>📍 Madanapalle, Andhra Pradesh</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">📺</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Care</h3>
+                    <a href="#">Size Guide</a>
+                    <a href="#">Care Instructions</a>
+                    <a href="#">Returns & Exchanges</a>
+                    <a href="#">Warranty Information</a>
+                    <a href="#">Shipping Policy</a>
+                </div>
+                <div class="footer-section">
+                    <h3>About ShineBright</h3>
+                    <a href="#">Our Story</a>
+                    <a href="#">Craftsmanship</a>
+                    <a href="#">Sustainability</a>
+                    <a href="#">Press</a>
+                    <a href="#">Careers</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to get special offers and updates</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" class="newsletter-input">
+                        <button class="newsletter-btn">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ShineBright Jewelry. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="scroll-to-top" onclick="scrollToTop()" id="scrollToTop">
+        ↑
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
